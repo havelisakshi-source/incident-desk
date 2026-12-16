@@ -61,6 +61,13 @@ describe("Incident API", () => {
     assert.equal((await send("PATCH", `/${_id}`, { status: "Banana" })).status, 400);
   });
 
+  it("rejects title with only spaces", async () => {
+    const { _id } = await create();
+    assert.equal((await send("PATCH", `/${_id}`, { title: "   " })).status, 400);
+    const incident = await Incident.findById(_id);
+    assert.equal(incident.title, "API is slow");
+  });
+
   it("deletes an incident", async () => {
     const { _id } = await create();
     assert.equal((await send("DELETE", `/${_id}`)).status, 204);
