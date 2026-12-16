@@ -16,6 +16,7 @@ export default function App() {
       const [list, counts] = await Promise.all([api.list(filters), api.stats()]);
       setIncidents(list);
       setStats(counts);
+      setError("");
     } catch (e) {
       setError(e.message);
     }
