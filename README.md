@@ -96,3 +96,19 @@ I used the Code0 VS Code extension with OpenRouter's free models.
 
 ## Other AI assistance
 I also used Claude for planning, guidance and much of the initial code, which I ran, tested and studied.
+
+## Problem and workflow
+When a service breaks, incident details often get scattered across chats and messages. IncidentDesk keeps them in one place:
+
+1. Log the incident with its service and severity (it starts as Open)
+2. Move it to Investigating once someone is working on it
+3. Mark it Resolved when it's fixed
+4. Use search, filters and the status counts to see what still needs attention
+
+## Known limitations
+- No authentication, so anyone who can reach the app can edit or delete incidents
+- No pagination, so all matching incidents load at once
+- No history of who changed an incident or what changed
+- Updates from other users don't appear until the data is fetched again
+- Automated tests cover the backend API only; the frontend was tested manually
+- Designed to run locally; it isn't deployed
